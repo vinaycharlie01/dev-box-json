@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.0/.schema/devbox.schema.json",
+  "packages": [
+    "docker@latest",
+    "tilt@latest",
+    "telepresence@latest",
+    "teleport@latest",
+    "aws@latest",
+    "google-cloud-sdk@latest",
+    "ibmcloud-cli@latest",
+    "helm@latest",
+    "kubectl@latest",
+    "kubectx@latest",
+    "golangci-lint@latest",
+    "delve@latest",
+    "yq@latest",
+    "git@latest",
+    "ktailctl@latest",
+    "mage@latest",
+    "go@latest",
+    "github:vinaycharlie01/nix-plugin#gcloudplugin",
+    "github:vinaycharlie01/nix-plugin#kubectl-instana",
+    "kubectl-images@latest",
+    "kubectl-df-pv@latest",
+    "rustc@latest",
+    "cargo@latest",
+    "rustfmt@latest",
+    "direnv@latest",
+    "rust-analyzer@latest"
+  ],
+  "env": {
+    "USE_GKE_GCLOUD_AUTH_PLUGIN": "True"
+  },
+  "shell": {
+    "init_hook": [
+      "echo 'Welcome to devbox!' > /dev/null",
+      "# load kubectl aliases (auto-download if not present)",
+      "mkdir -p .devbox/scripts",
+      "[ -f .devbox/scripts/kubectl_aliases ] || curl -sL https://raw.githubusercontent.com/ahmetb/kubectl-aliases/master/.kubectl_aliases -o .devbox/scripts/kubectl_aliases",
+      "# source aliases",
+      "source .devbox/scripts/kubectl_aliases"
+    ],
+    "scripts": {
+      "test": [
+        "echo \"Error: no test specified\" && exit 1"
+      ]
+    }
+  }
+}
